@@ -1,90 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Electrosoft System | Offer Letter Generator</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electrosoft System | Offer Letter Generator</title>
+    <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
-  <header class="topbar">
-    <div>
-      <h1>Electrosoft System</h1>
-      <p>Offer Letter Generator</p>
-    </div>
-    <div class="top-actions">
-      <button class="secondary" id="resetBtn" type="button">Reset Form</button>
-      <button class="primary" id="downloadBtn" type="button">Download</button>
-    </div>
-  </header>
-
-  <main class="workspace">
-    <section class="editor">
-      <div class="section-heading">
-        <h2>Offer Letter Details</h2>
-        <span>Fill in the candidate details</span>
-      </div>
-      <form id="letterForm">
-        <div class="form-grid">
-          <label>Date<input id="date" type="date" /></label>
-          <label>Outward No.<input id="outward" placeholder="ES26/INT/U4/211" /></label>
-          <label class="full">Subject<input id="subject" value="Internship Offer Letter" /></label>
-          <label>Candidate Name<input id="name" placeholder="Enter candidate full name" /></label>
-          <label>Position / Role<input id="position" placeholder="e.g. Embedded Systems Intern" /></label>
-          <label>College<input id="college" placeholder="Enter college name" /></label>
-          <label>Duration<input id="duration" placeholder="e.g. 12 weeks" /></label>
-          <label>Location<input id="location" placeholder="e.g. Jalgaon" /></label>
-          <label>Reporting To<input id="reporting" placeholder="Enter reporting person" /></label>
+    <header class="topbar">
+        <div>
+            <h1>Electrosoft System</h1>
+            <p>Offer Letter Generator</p>
         </div>
+        <div class="top-actions">
+            <button class="secondary" id="resetBtn" type="button">Reset Form</button>
+            <button class="primary" id="downloadBtn" type="button">Download</button>
+        </div>
+    </header>
 
-        <label class="block-label">Opening / Offer Paragraph
+    <main class="workspace">
+        <section class="editor">
+            <div class="section-heading">
+                <h2>Offer Letter Details</h2>
+                <span>Fill in the candidate details</span>
+            </div>
+            <form id="letterForm">
+                <div class="form-grid">
+                    <label>Date<input id="date" type="date" /></label>
+                    <label>Outward No.<input id="outward" placeholder="ES26/INT/U4/211" /></label>
+                    <label class="full">Subject<input id="subject" value="Internship Offer Letter" /></label>
+                    <label>Candidate Name<input id="name" placeholder="Enter candidate full name" /></label>
+                    <label>Position / Role<input id="position" placeholder="e.g. Embedded Systems Intern" /></label>
+                    <label>College<input id="college" placeholder="Enter college name" /></label>
+                    <label>Duration<input id="duration" placeholder="e.g. 12 weeks" /></label>
+                    <label>Location<input id="location" placeholder="e.g. Jalgaon" /></label>
+                    <label>Reporting To<input id="reporting" placeholder="Enter reporting person" /></label>
+                </div>
+
+                <label class="block-label">Opening / Offer Paragraph
           <textarea id="opening" rows="3">We are pleased to inform you that you have been selected for an internship position as</textarea>
         </label>
-        <label class="block-label">Internship Details Paragraph
+                <label class="block-label">Internship Details Paragraph
           <textarea id="details" rows="5">This internship is intended to provide you with practical exposure to industry-oriented work, real-time project experience, and professional mentorship. Throughout the internship period, you are expected to maintain professional conduct, follow company policies, and actively participate in assigned responsibilities. This opportunity will help you enhance your technical knowledge, problem-solving skills, and overall understanding of professional work culture.</textarea>
         </label>
-        <label class="block-label">Welcome Message
+                <label class="block-label">Welcome Message
           <textarea id="welcome" rows="2">We welcome you to Electrosoft System and look forward to your association.</textarea>
         </label>
-        <label class="block-label">Closing
+                <label class="block-label">Closing
           <input id="closing" value="Yours sincerely," />
         </label>
-        <p class="hint">The company letterhead, logo, stamp and footer are included in the downloaded PDF.</p>
-      </form>
-    </section>
+                <p class="hint">The company letterhead, logo, stamp and footer are included in the downloaded PDF.</p>
+            </form>
+        </section>
 
-    <section class="preview-panel">
-      <div class="preview-heading">
-        <div><h2>Live Preview</h2><p>A4 • Electrosoft System Letterhead</p></div>
-        <span class="live-dot">LIVE</span>
-      </div>
-      <div class="paper-wrap">
-        <article class="paper" id="letter">
-          <div class="letter-meta">
-            <span>Outward No: <b id="pOutward"></b></span>
-            <span>Date: <b id="pDate"></b></span>
-          </div>
-          <div class="letter-content">
-            <p class="subject"><b>Subject: <span id="pSubject">Internship Offer Letter</span></b></p>
-            <p>Dear <b id="pName">[Candidate Name]</b>,</p>
-            <p><span id="pOpening">We are pleased to inform you that you have been selected for an internship position as</span> <b id="pPosition">[Position / Role]</b> at <b>Electrosoft System.</b></p>
-            <p id="pDetails" class="details-text"></p>
-            <table class="details-table">
-              <tr><th>Name</th><td id="pNameTable">[Candidate Name]</td></tr>
-              <tr><th>College</th><td id="pCollege">[College]</td></tr>
-              <tr><th>Position</th><td id="pPositionTable">[Position / Role]</td></tr>
-              <tr><th>Duration</th><td id="pDuration">[Duration]</td></tr>
-              <tr><th>Location</th><td id="pLocation">[Location]</td></tr>
-              <tr><th>Reporting</th><td id="pReporting">[Reporting To]</td></tr>
-            </table>
-            <p id="pWelcome" class="welcome"></p>
-            <p id="pClosing" class="closing">Yours sincerely,</p>
-          </div>
-        </article>
-      </div>
+        <section class="preview-panel">
+            <div class="preview-heading">
+                <div>
+                    <h2>Live Preview</h2>
+                    <p>A4 • Electrosoft System Letterhead</p>
+                </div>
+                <span class="live-dot">LIVE</span>
+            </div>
+            <div class="paper-wrap">
+                <article class="paper" id="letter">
+                    <div class="letter-meta">
+                        <span class="outward-meta">Outward No: <b id="pOutward"></b></span>
+                        <span class="date-meta">Date: <b id="pDate"></b></span>
+                    </div>
+                    <div class="letter-content">
+                        <p class="subject"><b>Subject: <span id="pSubject">Internship Offer Letter</span></b></p>
+                        <p>Dear <b id="pName">[Candidate Name]</b>,</p>
+                        <p><span id="pOpening">We are pleased to inform you that you have been selected for an internship position as</span> <b id="pPosition">[Position / Role]</b> at <b>Electrosoft System.</b></p>
+                        <p id="pDetails" class="details-text"></p>
+                        <table class="details-table">
+                            <tr>
+                                <th>Name</th>
+                                <td id="pNameTable">[Candidate Name]</td>
+                            </tr>
+                            <tr>
+                                <th>College</th>
+                                <td id="pCollege">[College]</td>
+                            </tr>
+                            <tr>
+                                <th>Position</th>
+                                <td id="pPositionTable">[Position / Role]</td>
+                            </tr>
+                            <tr>
+                                <th>Duration</th>
+                                <td id="pDuration">[Duration]</td>
+                            </tr>
+                            <tr>
+                                <th>Location</th>
+                                <td id="pLocation">[Location]</td>
+                            </tr>
+                            <tr>
+                                <th>Reporting</th>
+                                <td id="pReporting">[Reporting To]</td>
+                            </tr>
+                        </table>
+                        <p id="pWelcome" class="welcome"></p>
+                        <p id="pClosing" class="closing">Yours sincerely,</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <section class="share-panel" id="sharePanel" hidden aria-live="polite">
+        <h2>Offer letter PDF is ready</h2>
+        <div class="share-actions">
+            <button class="primary" id="shareDownloadBtn" type="button">Download PDF</button>
+            <button class="secondary" id="whatsappBtn" type="button">WhatsApp Share</button>
+        </div>
+        <p class="share-status" id="shareStatus" role="status"></p>
     </section>
-  </main>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.3/html2pdf.bundle.min.js" defer></script>
-  <script src="script.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.3/html2pdf.bundle.min.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
+
 </html>

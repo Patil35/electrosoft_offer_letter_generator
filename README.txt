@@ -5,7 +5,8 @@ HOW TO RUN
 2. Open the electrosoft_offer_letter_generator folder.
 3. Double-click index.html (or open it with Chrome/Edge).
 4. Fill in the offer letter details. The A4 preview updates automatically.
-5. Click "Download" to save the PDF directly.
+5. Click "Download" to save the PDF directly. WhatsApp sharing is available
+   after PDF generation in browsers that support file sharing.
 
 FILES
 - index.html: form and live letter preview
@@ -14,5 +15,6 @@ FILES
 - assets/electrosoft-letterhead.webp: supplied Electrosoft letterhead image
 
 NOTE
-This is a front-end, browser-based generator. It does not store candidate data or upload it to a server.
-The supplied letterhead image is used as the page background, so its logo, border, stamp and footer remain visible.
+This is a front-end, browser-based generator. It does not store candidate data or
+upload it to a server. The supplied letterhead image is used as the page
+background, so its logo, border, stamp and footer remain visible.
